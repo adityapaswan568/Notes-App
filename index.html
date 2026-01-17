@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Lato:wght@400;700&family=Open+Sans:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>My Notes</h1>
+            <div class="controls">
+                <button id="new-note-btn">New Note</button>
+                <button id="dark-mode-toggle" class="theme-toggle">
+                    <span class="light-icon">☀️</span>
+                    <span class="dark-icon">🌙</span>
+                </button>
+                <div class="font-controls">
+                    <label for="font-family">Font:</label>
+                    <select id="font-family">
+                        <option value="Roboto">Roboto</option>
+                        <option value="Lato">Lato</option>
+                        <option value="Open Sans">Open Sans</option>
+                        <option value="Montserrat">Montserrat</option>
+                        <option value="Playfair Display">Playfair Display</option>
+                    </select>
+                    <label for="font-size">Size:</label>
+                    <select id="font-size">
+                        <option value="12px">12px</option>
+                        <option value="14px" selected>14px</option>
+                        <option value="16px">16px</option>
+                        <option value="18px">18px</option>
+                        <option value="20px">20px</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+        
+        <div class="notes-container">
+            <div class="notes-list">
+                <h2>My Notes</h2>
+                <ul id="notes-list"></ul>
+            </div>
+            
+            <div class="note-editor">
+                <div class="note-header">
+                    <input type="text" id="note-title" placeholder="Note Title">
+                    <div class="note-actions">
+                        <button id="save-note-btn">Save</button>
+                        <button id="export-note-btn">Export as HTML</button>
+                        <button id="export-pdf-btn">Export as PDF</button>
+                        <button id="delete-note-btn">Delete</button>
+                    </div>
+                </div>
+                <div class="editor-container">
+                    <textarea id="note-content" placeholder="Start writing your note here..."></textarea>
+                </div>
+                <div class="note-footer">
+                    <span id="last-saved">Not saved yet</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- floating action button for mobile (markup only; JS can wire #floating-new-btn) -->
+    <div class="floating-new" aria-hidden="false">
+        <button id="floating-new-btn" aria-label="Create new note">+</button>
+    </div>
+
+    <!-- jsPDF library for PDF export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
