@@ -3,70 +3,281 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Notes App</title>
+    <title>AuraNotes — Premium Minimalism</title>
     <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Lato:wght@400;700&family=Open+Sans:wght@400;700&family=Montserrat:wght@400;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Outfit (UI) and Inter (Writing) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
+    <!-- Animated background mesh glow elements -->
+    <div class="mesh-glow-container">
+        <div class="glow-sphere glow-sphere-1"></div>
+        <div class="glow-sphere glow-sphere-2"></div>
+        <div class="glow-sphere glow-sphere-3"></div>
+    </div>
+
     <div class="container">
-        <header>
-            <h1>My Notes</h1>
-            <div class="controls">
-                <button id="new-note-btn">New Note</button>
-                <button id="dark-mode-toggle" class="theme-toggle">
-                    <span class="light-icon">☀️</span>
-                    <span class="dark-icon">🌙</span>
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 20h9"></path>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+                    </svg>
+                    <span>AuraNotes</span>
+                </div>
+                <button id="dark-mode-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <svg class="light-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                    <svg class="dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
                 </button>
-                <div class="font-controls">
-                    <label for="font-family">Font:</label>
-                    <select id="font-family">
-                        <option value="Roboto">Roboto</option>
-                        <option value="Lato">Lato</option>
-                        <option value="Open Sans">Open Sans</option>
-                        <option value="Montserrat">Montserrat</option>
-                        <option value="Playfair Display">Playfair Display</option>
-                    </select>
-                    <label for="font-size">Size:</label>
-                    <select id="font-size">
-                        <option value="12px">12px</option>
-                        <option value="14px" selected>14px</option>
-                        <option value="16px">16px</option>
-                        <option value="18px">18px</option>
-                        <option value="20px">20px</option>
-                    </select>
+            </div>
+
+            <!-- Search input bar -->
+            <div class="search-box">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" id="search-bar" placeholder="Search your notes...">
+                <button id="clear-search-btn" class="clear-search-btn" aria-label="Clear search">×</button>
+            </div>
+
+            <button id="new-note-btn" class="btn-primary new-note-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                <span>New Note</span>
+            </button>
+
+            <!-- Categories Dropdown -->
+            <div class="categories-panel" id="categories-panel">
+                <button class="categories-dropdown-trigger" id="categories-dropdown-trigger" aria-expanded="false">
+                    <div class="cat-trigger-left">
+                        <span class="cat-indicator" id="active-cat-indicator" style="background: var(--text-secondary)"></span>
+                        <span class="cat-trigger-label" id="active-cat-label">All Notes</span>
+                    </div>
+                    <div class="cat-trigger-right">
+                        <span class="cat-count cat-trigger-count" id="count-all">0</span>
+                        <svg class="cat-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="6 9 12 15 18 9"></polyline>
+                        </svg>
+                    </div>
+                </button>
+                <div class="category-dropdown-menu" id="category-dropdown-menu">
+                    <button class="category-tab active" data-category="all" data-color="var(--text-secondary)" data-label="All Notes">
+                        <span class="cat-indicator cat-all"></span>
+                        <span class="cat-label">All Notes</span>
+                        <span class="cat-count" id="count-all-menu">0</span>
+                    </button>
+                    <button class="category-tab" data-category="personal" data-color="var(--cat-personal)" data-label="Personal">
+                        <span class="cat-indicator cat-personal"></span>
+                        <span class="cat-label">Personal</span>
+                        <span class="cat-count" id="count-personal">0</span>
+                    </button>
+                    <button class="category-tab" data-category="work" data-color="var(--cat-work)" data-label="Work">
+                        <span class="cat-indicator cat-work"></span>
+                        <span class="cat-label">Work</span>
+                        <span class="cat-count" id="count-work">0</span>
+                    </button>
+                    <button class="category-tab" data-category="ideas" data-color="var(--cat-ideas)" data-label="Ideas">
+                        <span class="cat-indicator cat-ideas"></span>
+                        <span class="cat-label">Ideas</span>
+                        <span class="cat-count" id="count-ideas">0</span>
+                    </button>
+                    <button class="category-tab" data-category="todo" data-color="var(--cat-todo)" data-label="Todo">
+                        <span class="cat-indicator cat-todo"></span>
+                        <span class="cat-label">Todo</span>
+                        <span class="cat-count" id="count-todo">0</span>
+                    </button>
                 </div>
             </div>
-        </header>
-        
-        <div class="notes-container">
-            <div class="notes-list">
-                <h2>My Notes</h2>
-                <ul id="notes-list"></ul>
+
+            <!-- Notes List Section -->
+            <div class="notes-list-section" id="notes-list-section">
+                <div class="section-title-wrapper">
+                    <h3>Recent Notes</h3>
+                </div>
+                <ul id="notes-list" class="notes-list"></ul>
             </div>
-            
-            <div class="note-editor">
+        </aside>
+
+        <!-- Sidebar Resize Handle -->
+        <div class="resize-handle" id="resize-handle" title="Drag to resize sidebar">
+            <div class="resize-handle-line"></div>
+        </div>
+
+        <!-- Main Note Editor -->
+        <main class="note-editor">
+            <!-- Empty state panel -->
+            <div class="empty-state" id="empty-state">
+                <div class="empty-state-content">
+                    <div class="empty-illustration">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                            <polyline points="14 2 14 8 20 8"></polyline>
+                            <line x1="16" y1="13" x2="8" y2="13"></line>
+                            <line x1="16" y1="17" x2="8" y2="17"></line>
+                            <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                    </div>
+                    <h2>No Note Selected</h2>
+                    <p>Select a note from the sidebar or write a new one to begin your creative flow.</p>
+                    <button id="empty-new-note-btn" class="btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Create Note</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Editor Wrapper -->
+            <div class="editor-wrapper" id="editor-wrapper" style="display: none;">
                 <div class="note-header">
-                    <input type="text" id="note-title" placeholder="Note Title">
+                    <div class="header-left">
+                        <button id="sidebar-toggle-mobile" class="sidebar-toggle-mobile" aria-label="Show sidebar">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <line x1="3" y1="12" x2="21" y2="12"></line>
+                                <line x1="3" y1="6" x2="21" y2="6"></line>
+                                <line x1="3" y1="18" x2="21" y2="18"></line>
+                            </svg>
+                        </button>
+                        <input type="text" id="note-title" placeholder="Untitled Note" maxlength="60">
+                    </div>
                     <div class="note-actions">
-                        <button id="save-note-btn">Save</button>
-                        <button id="export-note-btn">Export as HTML</button>
-                        <button id="export-pdf-btn">Export as PDF</button>
-                        <button id="delete-note-btn">Delete</button>
+                        <button id="save-note-btn" class="btn-action btn-save" title="Save Note">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                                <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                                <polyline points="7 3 7 8 15 8"></polyline>
+                            </svg>
+                            <span>Save</span>
+                        </button>
+                        <div class="export-dropdown-wrapper">
+                            <button id="export-dropdown-trigger" class="btn-action btn-export" title="Export Note">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="7 10 12 15 17 10"></polyline>
+                                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                                </svg>
+                                <span>Export</span>
+                            </button>
+                            <div class="export-dropdown" id="export-dropdown">
+                                <button id="export-note-btn">Export as HTML</button>
+                                <button id="export-pdf-btn">Export as PDF</button>
+                            </div>
+                        </div>
+                        <button id="delete-note-btn" class="btn-action btn-delete" title="Delete Note">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                <line x1="10" y1="11" x2="10" y2="17"></line>
+                                <line x1="14" y1="11" x2="14" y2="17"></line>
+                            </svg>
+                        </button>
                     </div>
                 </div>
-                <div class="editor-container">
-                    <textarea id="note-content" placeholder="Start writing your note here..."></textarea>
+
+                <!-- Formatting and Note Customization Toolbar -->
+                <div class="editor-toolbar">
+                    <div class="toolbar-group">
+                        <label for="font-family">Font</label>
+                        <div class="select-styled">
+                            <select id="font-family">
+                                <option value="Inter">Inter (Clean)</option>
+                                <option value="Outfit">Outfit (Display)</option>
+                                <option value="Courier New">Courier (Code)</option>
+                                <option value="Georgia">Georgia (Classic)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-group">
+                        <label for="font-size">Size</label>
+                        <div class="select-styled select-size">
+                            <select id="font-size">
+                                <option value="13px">13px</option>
+                                <option value="15px" selected>15px</option>
+                                <option value="18px">18px</option>
+                                <option value="22px">22px</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-divider"></div>
+
+                    <div class="toolbar-group">
+                        <label for="note-category">Category</label>
+                        <div class="select-styled select-category">
+                            <select id="note-category">
+                                <option value="personal">Personal</option>
+                                <option value="work">Work</option>
+                                <option value="ideas">Ideas</option>
+                                <option value="todo">Todo</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="toolbar-divider"></div>
+
+                    <!-- Note Accent Color Selector -->
+                    <div class="toolbar-group">
+                        <label>Accent Color</label>
+                        <div class="color-palette" id="color-palette">
+                            <button class="color-dot active" data-color="default" style="--dot-color: var(--accent-base)" title="Default Color"></button>
+                            <button class="color-dot" data-color="emerald" style="--dot-color: #10b981" title="Emerald Color"></button>
+                            <button class="color-dot" data-color="amber" style="--dot-color: #f59e0b" title="Amber Color"></button>
+                            <button class="color-dot" data-color="rose" style="--dot-color: #f43f5e" title="Rose Color"></button>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Textarea Editor -->
+                <div class="editor-container">
+                    <textarea id="note-content" placeholder="Start typing your thoughts here..."></textarea>
+                </div>
+
+                <!-- Footer with counters -->
                 <div class="note-footer">
-                    <span id="last-saved">Not saved yet</span>
+                    <div class="footer-left">
+                        <span id="char-count">0 characters</span>
+                        <span class="footer-bullet">•</span>
+                        <span id="word-count">0 words</span>
+                        <span class="footer-bullet">•</span>
+                        <span id="read-time">0 min read</span>
+                    </div>
+                    <div class="footer-right">
+                        <span class="save-status-dot" id="save-status-dot"></span>
+                        <span id="last-saved">Not saved yet</span>
+                    </div>
                 </div>
             </div>
-        </div>
+        </main>
     </div>
-    
-    <!-- floating action button for mobile (markup only; JS can wire #floating-new-btn) -->
-    <div class="floating-new" aria-hidden="false">
-        <button id="floating-new-btn" aria-label="Create new note">+</button>
+
+    <!-- Floating Action Button for mobile -->
+    <div class="floating-new">
+        <button id="floating-new-btn" aria-label="Create new note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+        </button>
     </div>
 
     <!-- jsPDF library for PDF export -->
