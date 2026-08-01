@@ -7,7 +7,7 @@ const floatingNewBtn = document.getElementById('floating-new-btn');
 const saveNoteBtn = document.getElementById('save-note-btn');
 const deleteNoteBtn = document.getElementById('delete-note-btn');
 const exportNoteBtn = document.getElementById('export-note-btn');
-const exportPdfBtn = document.getElementById('export-pdf-btn');
+const exportMdBtn = document.getElementById('export-md-btn');
 const exportDropdownTrigger = document.getElementById('export-dropdown-trigger');
 const exportDropdown = document.getElementById('export-dropdown');
 const noteTitle = document.getElementById('note-title');
@@ -529,37 +529,32 @@ function exportNoteAsHtml() {
     }, 100);
 }
 
-// Export note as PDF
-function exportNoteAsPdf() {
+// Export note as Markdown (.md)
+function exportNoteAsMarkdown() {
     if (currentNoteId === null) return;
     
     const note = notes.find(note => note.id === currentNoteId);
     if (!note) return;
     
     const title = note.title || 'Untitled Note';
-    const content = note.content;
+    const content = note.content || '';
+    const dateFormatted = new Date(note.updatedAt || Date.now()).toLocaleString();
     
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
+    const markdownContent = `# ${title}\n\n*Category: ${note.category || 'personal'} | Last updated: ${dateFormatted}*\n\n---\n\n${content}\n`;
     
-    // Add title styling
-    doc.setFontSize(18);
-    doc.text(title, 20, 20);
+    const blob = new Blob([markdownContent], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
     
-    // Draw separator line
-    doc.setLineWidth(0.5);
-    doc.line(20, 25, 190, 25);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.md`;
+    document.body.appendChild(a);
+    a.click();
     
-    // Add content body text
-    doc.setFontSize(12);
-    const splitText = doc.splitTextToSize(content, 170);
-    doc.text(splitText, 20, 35);
-    
-    // Add footer details
-    doc.setFontSize(9);
-    doc.text(`Category: ${note.category} | Exported from AuraNotes on ${new Date().toLocaleString()}`, 20, 280);
-    
-    doc.save(`${title.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.pdf`);
+    setTimeout(() => {
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+    }, 100);
 }
 
 // Setup event listeners
@@ -588,7 +583,7 @@ function setupEventListeners() {
     });
     
     exportNoteBtn.addEventListener('click', exportNoteAsHtml);
-    exportPdfBtn.addEventListener('click', exportNoteAsPdf);
+    exportMdBtn.addEventListener('click', exportNoteAsMarkdown);
     
     // Mobile layouts sidebar controls
     sidebarToggleMobile.addEventListener('click', () => {

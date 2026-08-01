@@ -198,6 +198,7 @@ body.dark-mode .glow-sphere {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .logo {
@@ -261,6 +262,7 @@ body.dark-mode .dark-icon { display: block; }
     position: relative;
     display: flex;
     align-items: center;
+    flex-shrink: 0;
 }
 
 .search-icon {
@@ -627,6 +629,8 @@ body.dark-mode .cat-count {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    flex-shrink: 0;
+    min-height: max-content;
     min-width: 0; /* Allow children to shrink properly */
     transition: transform 0.3s var(--transition), background 0.3s var(--transition), border-color 0.3s var(--transition), box-shadow 0.3s var(--transition);
 }
@@ -669,6 +673,7 @@ body.dark-mode .cat-count {
     align-items: flex-start;
     gap: 8px;
     min-width: 0; /* Allow flex children to shrink below content size */
+    flex-shrink: 0;
 }
 
 .note-item-title {
@@ -699,6 +704,7 @@ body.dark-mode .cat-count {
     overflow: hidden;
     word-break: break-word;
     overflow-wrap: break-word;
+    flex-shrink: 0;
 }
 
 .note-item-footer {
@@ -706,6 +712,7 @@ body.dark-mode .cat-count {
     justify-content: space-between;
     align-items: center;
     margin-top: 2px;
+    flex-shrink: 0;
 }
 
 .note-item-date {
